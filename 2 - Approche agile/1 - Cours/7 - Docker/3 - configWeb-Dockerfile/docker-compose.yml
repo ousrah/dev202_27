@@ -1,0 +1,45 @@
+services:
+  app:
+    build:
+      context: ./docker-compose/php
+      dockerfile: Dockerfile
+    container_name: app
+    restart: unless-stopped
+    volumes:
+      - ./:/var/www
+    networks:
+      - app-network
+
+  mysqldb:
+    image: mysql:8.4
+    container_name: mysqldb
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3310:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: "123456"
+    volumes:
+      - ismo_data:/var/lib/mysql
+      - ./docker-compose/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - app-network
+
+  nginx:
+    image: nginx:alpine
+    container_name: nginx
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:80"
+    volumes:
+      - ./:/var/www
+      - ./docker-compose/nginx:/etc/nginx/conf.d/:ro
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  ismo_data:
+
