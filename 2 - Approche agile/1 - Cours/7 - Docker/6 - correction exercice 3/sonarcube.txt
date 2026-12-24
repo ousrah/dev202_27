@@ -8,6 +8,9 @@ copiez le token
 adaptez le fichier sonar-project.properties
 lancez la commande suivante avec votre token
 
-docker compose run --rm sonar-scanner -Dsonar.login=sqp_bd2c6ad722d357e0a5e890f92ac8cf9c767612ec
+docker compose run --rm sonar-scanner 
+
+
+
 
 
